@@ -1,13 +1,31 @@
-# Next dispatch: reproduce view inference before training
+# ML follow-up: paused
 
-Candidate: [ECHOVIEW v0.1](https://www.physionet.org/content/echoview/0.1/) linked to the underlying MIMIC-IV-ECHO DICOM clips. This requires separately authorized credentialed access; no data was retrieved here. ECHOVIEW supplies 23 machine-predicted view probabilities rather than general expert gold labels. Its narrow expert audit does not validate every class. Preserve the published label taxonomy, including occlusion and zoom variants.
+**Decision (2026-12-02): no active ML follow-up.** The earlier view-classifier
+reproduction proposal is superseded. Do not start new data acquisition, build
+another dataset, or start model runs or training for this thread.
 
-Lowest-friction reproduction candidate is the pretrained VGG classifier and inference repository cited in ECHOVIEW: fixed seed 42, ten sampled frames per clip, mean class probabilities. First verify the pinned source, weights, licence and environment in a separate dispatch. No claim that it currently runs locally. EchoNet-Dynamic is A4C-only and therefore unsuitable as a standalone multiclass view benchmark ([dataset description](https://aimi.stanford.edu/datasets/echonet-dynamic-cardiac-ultrasound)).
+The [verified study](SCIENTIFIC_VERIFICATION.md) established what this specific
+8-bit display export retains and loses in a bounded single-frame sample. It did
+not test whether a model prediction, clinical measurement, or decision changes.
+The completed work supports a bounded technical methods note, not a clinical
+validation claim.
 
-Unit: one DICOM cine, never independent frames. Freeze a patient-level train/validation/test manifest using subject identity; keep all studies and clips for one patient together. Detect duplicate clips and linked/repeated acquisitions before splitting. Guard against burned-in view text, identifiers, vendor/site signatures, teacher pseudo-label leakage, and study-derived shortcuts. Exclude fields that explicitly encode the target label.
+## Why the proposed echo baseline is paused
 
-First evaluate frozen pixel-only inference on an independently expert-labeled, patient-held-out subset. Report macro-F1, balanced accuracy, per-view recall, confusion matrix and patient-bootstrap intervals only on legitimate expert references. Agreement with ECHOVIEW is teacher agreement, not accuracy. Keep ambiguous/unreadable clips explicit.
+- [ECHOVIEW v0.1](https://physionet.org/content/echoview/0.1/) provides predicted
+  view probabilities linked to MIMIC-IV-ECHO. The narrow expert audit is not a
+  general independent reference across view classes. Agreement with these
+  predictions is teacher agreement, not classification accuracy.
+- [EchoNet-Dynamic](https://echonet.github.io/dynamic/) provides expert reference
+  measurements for apical four-chamber views, but its released videos are
+  already processed. They cannot establish what was lost between the source
+  DICOM and a display export, or serve as a multiclass view reference.
 
-Then compare the same pixel encoder with a small acquisition-context branch using only predeclared available timing, dimensions, photometric and manufacturer metadata; measure missingness and vendor-stratified/generalization performance. Ablate each context family. Exclude measurements until provenance and semantic mapping are validated; never assume similarly named echo methods are interchangeable.
+## Reopen only if
 
-Compute planning estimate (not measured): a 100-clip, ten-frame inference smoke run should fit on CPU or one 8–16 GB GPU, likely minutes after decoding; benchmark throughput before committing a larger budget. No training or downloads were started. A later limited fine-tuning trial may need several GPU-hours, to be estimated from measured throughput and approved separately.
+There is a specific output whose change would matter, access and reuse
+permissions are clear, and the study has paired source and transformed inputs
+from the same cases, a frozen model, and an independent reference for that
+output. Define the transformation and what would count as a meaningful change
+before running anything. This is a reopening condition, not an instruction to
+go find data.
