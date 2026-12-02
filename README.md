@@ -20,6 +20,15 @@ Raw inventory excludes pixel bytes and retains standard/private sequences, but b
 
 Use synthetic inputs for this demo. Inventory can retain identifiers and private tags: this is not a de-identification tool. File size and decoded sample limits bound this prototype, but it is not hardened for arbitrary hostile files. Outputs are local and should remain local for clinical data.
 
+## Research status
+
+**Technical comparison complete. ML follow-up paused (2026-12-02).** The
+[verified study](SCIENTIFIC_VERIFICATION.md) measured what this exporter preserves
+and loses. It did not test effects on model predictions or clinical decisions.
+No new downloads, dataset construction, or model runs are planned. The
+[decision record](NEXT_ML_BASELINE.md) explains why the proposed echo baseline
+was shelved and what evidence would justify reopening it.
+
 ## Bounded real-data comparison
 
 See [the local experiment protocol and baseline audit](REAL_DATA_EXPERIMENT.md)
